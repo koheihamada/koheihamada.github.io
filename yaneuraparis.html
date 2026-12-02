@@ -475,6 +475,30 @@
       margin-bottom: 0;
     }
 
+    /* ---- Menu layout (editorial) ---- */
+    .menu-cat-head { display:flex; align-items:baseline; gap:14px; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid rgba(184,151,106,0.35); }
+    .menu-cat-head .fr { font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:400; font-size:2rem; line-height:1; color:var(--accent); letter-spacing:0.02em; }
+    .menu-cat-head .jp { font-family:'Noto Serif JP', serif; font-size:0.78rem; letter-spacing:0.2em; color:rgba(245,240,232,0.7); }
+    .menu-cat-head.big .fr { font-size:3rem; }
+    #menu .menu-items-list { border-top:none; }
+    .menu-plats { display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; margin-bottom:88px; }
+    .menu-plats-photo { margin:0; position:relative; }
+    .menu-plats-photo img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; }
+    .menu-plats-photo::after { content:""; position:absolute; inset:14px -14px -14px 14px; border:1px solid rgba(184,151,106,0.4); z-index:-1; }
+    .menu-plats-photo { z-index:0; }
+    .menu-items-list.plats .menu-item { padding:18px 0; }
+    .menu-item.feature .menu-item-name { font-size:1rem; color:var(--cream); }
+    .menu-item.feature .menu-item-price { font-size:1.25rem; }
+    .menu-cols { display:grid; grid-template-columns:1fr 1fr; gap:0 72px; align-items:start; }
+    .menu-col-photo { margin:8px 0 0; }
+    .menu-col-photo img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; opacity:0.92; }
+    @media (max-width: 860px) {
+      .menu-plats { grid-template-columns:1fr; gap:36px; margin-bottom:56px; }
+      .menu-plats-photo { width:82%; }
+      .menu-cols { grid-template-columns:1fr; }
+      .menu-cat-head.big .fr { font-size:2.4rem; }
+    }
+
     .menu-note {
       margin-top: 36px;
       padding: 20px;
@@ -947,35 +971,39 @@
       <p style="font-size:0.78rem;color:rgba(245,240,232,0.4);text-align:right;margin-bottom:32px;letter-spacing:0.08em;">税込価格</p>
 
       <!-- メイン -->
-      <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>メイン<span class="menu-cat-fr">Plats</span></h3>
-        <div class="menu-items-list">
-          <div class="menu-item">
+      <div class="menu-plats">
+        <figure class="menu-plats-photo"><img src="src/paris/Cuisine2.jpg" alt="皿に盛り付けたメイン料理" width="1200" height="1600" loading="lazy"></figure>
+        <div class="menu-plats-body">
+          <h3 class="menu-cat-head big"><span class="fr">Plats</span><span class="jp">メイン料理</span></h3>
+          <div class="menu-items-list plats">
+          <div class="menu-item feature">
             <span class="menu-item-name">骨付き鴨モモ肉のコンフィと発酵キャベツの煮込み<span class="menu-item-desc">低温で優しく火入れをした骨付き鴨モモ肉。</span></span>
             <span class="menu-item-dots"></span>
             <span class="menu-item-price">¥3,080</span>
           </div>
-          <div class="menu-item">
+          <div class="menu-item feature">
             <span class="menu-item-name">北海道産経産牛赤身のステーキ ソースヴァンルージュ<span class="menu-item-desc">王道の赤ワインソースで。</span></span>
             <span class="menu-item-dots"></span>
             <span class="menu-item-price">¥3,960</span>
           </div>
-          <div class="menu-item">
+          <div class="menu-item feature">
             <span class="menu-item-name">京鴨ムネ肉のロースト 黒舞茸のシャスールソース<span class="menu-item-desc">丁寧に火入れを繰り返した京鴨ムネ肉のロースト。白ワインを効かせた漁師風のソースで。</span></span>
             <span class="menu-item-dots"></span>
             <span class="menu-item-price">¥3,960</span>
           </div>
-          <div class="menu-item">
+          <div class="menu-item feature">
             <span class="menu-item-name">蝦夷鹿シンタマと焼き芋のロースト ポワヴラードソース</span>
             <span class="menu-item-dots"></span>
             <span class="menu-item-price">¥3,630</span>
           </div>
+          </div>
         </div>
       </div>
 
-      <!-- 前菜 -->
+      <div class="menu-cols">
+        <div class="menu-col">
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>前菜<span class="menu-cat-fr">Entrées</span></h3>
+        <h3 class="menu-cat-head"><span class="fr">Entrées</span><span class="jp">前菜</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
             <span class="menu-item-name">鹿児島県産カンパチと蓮根のカルパッチョ 水晶文旦 カルダモン<span class="menu-item-desc">ヴェルガモットでマリネした蓮根と、水晶文旦とカルダモンの風味。</span></span>
@@ -1039,10 +1067,10 @@
           </div>
         </div>
       </div>
-
-      <!-- 自家製シャルキュトリー -->
+        </div>
+        <div class="menu-col">
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>自家製シャルキュトリー<span class="menu-cat-fr">Charcuterie</span></h3>
+        <h3 class="menu-cat-head"><span class="fr">Charcuterie</span><span class="jp">自家製シャルキュトリー</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
             <span class="menu-item-name">自家製シャルキュトリー盛り合わせ 5種<span class="menu-item-desc">パテ・ド・カンパーニュ、フロマージュ・ド・テート、ホエイ豚バラ肉のハム、国産鶏ムネ肉のハム、ハンガリー産鴨ムネ肉ハムなど、その日の5種盛り合わせ。</span></span>
@@ -1066,10 +1094,8 @@
           </div>
         </div>
       </div>
-
-      <!-- リゾット -->
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>リゾット<span class="menu-cat-fr">Risotto</span></h3>
+        <h3 class="menu-cat-head"><span class="fr">Risotto</span><span class="jp">リゾット</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
             <span class="menu-item-name">濃厚ビスクリゾット<span class="menu-item-desc">アメリケーヌベースのシンプルな濃厚リゾット。</span></span>
@@ -1083,10 +1109,8 @@
           </div>
         </div>
       </div>
-
-      <!-- パン -->
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>パン<span class="menu-cat-fr">Pain</span></h3>
+        <h3 class="menu-cat-head"><span class="fr">Pain</span><span class="jp">パン</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
             <span class="menu-item-name">焼きたて！フランス産バゲット（1個）</span>
@@ -1095,10 +1119,8 @@
           </div>
         </div>
       </div>
-
-      <!-- デザート -->
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>デザート<span class="menu-cat-fr">Dessert</span></h3>
+        <h3 class="menu-cat-head"><span class="fr">Dessert</span><span class="jp">デザート</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
             <span class="menu-item-name">濃厚ガトーショコラ<span class="menu-item-desc">クラシックな仕立ての濃厚ガトーショコラ。</span></span>
@@ -1115,6 +1137,9 @@
             <span class="menu-item-dots"></span>
             <span class="menu-item-price">¥858</span>
           </div>
+        </div>
+      </div>
+          <figure class="menu-col-photo"><img src="src/paris/dessart.jpg" alt="柑橘を添えたデザート" width="1477" height="1108" loading="lazy"></figure>
         </div>
       </div>
 

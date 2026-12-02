@@ -398,8 +398,10 @@
       flex: 1;
     }
 
+    .menu-item .menu-item-name { flex: 0 1 auto; max-width: 78%; }
+
     .menu-item-dots {
-      flex: 1;
+      flex: 1 1 20px;
       border-bottom: 1px dotted rgba(184,151,106,0.25);
       margin: 0 8px;
       min-width: 20px;
@@ -438,6 +440,29 @@
       border-radius: 50%;
       background: var(--gold);
       flex-shrink: 0;
+    }
+
+    .menu-item-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.74rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.5);
+      letter-spacing: 0.03em;
+    }
+
+    .menu-cat-fr {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: rgba(201,168,108,0.7);
+      letter-spacing: 0.08em;
+      margin-left: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .menu-item .menu-item-name { flex: 1 1 auto; max-width: none; }
+      .menu-item-dots { display: none; }
     }
 
     .menu-items-list {
@@ -921,149 +946,174 @@
       <div class="section-rule"></div>
       <p style="font-size:0.78rem;color:rgba(245,240,232,0.4);text-align:right;margin-bottom:32px;letter-spacing:0.08em;">税込価格</p>
 
-      <!-- スピードメニュー -->
+      <!-- メイン -->
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>スピードメニュー</h3>
+        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>メイン<span class="menu-cat-fr">Plats</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
-            <span class="menu-item-name">アペタイザー3種盛り合わせ</span>
+            <span class="menu-item-name">骨付き鴨モモ肉のコンフィと発酵キャベツの煮込み<span class="menu-item-desc">低温で優しく火入れをした骨付き鴨モモ肉。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,780</span>
+            <span class="menu-item-price">¥3,080</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">生ハム盛り</span>
+            <span class="menu-item-name">北海道産経産牛赤身のステーキ ソースヴァンルージュ<span class="menu-item-desc">王道の赤ワインソースで。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,100</span>
+            <span class="menu-item-price">¥3,960</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">パリ食堂のリエット</span>
+            <span class="menu-item-name">京鴨ムネ肉のロースト 黒舞茸のシャスールソース<span class="menu-item-desc">丁寧に火入れを繰り返した京鴨ムネ肉のロースト。白ワインを効かせた漁師風のソースで。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥950</span>
+            <span class="menu-item-price">¥3,960</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">ミックスナッツ</span>
+            <span class="menu-item-name">蝦夷鹿シンタマと焼き芋のロースト ポワヴラードソース</span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥700</span>
-          </div>
-          <div class="menu-item">
-            <span class="menu-item-name">チーズ2種盛り合わせ</span>
-            <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,300</span>
+            <span class="menu-item-price">¥3,630</span>
           </div>
         </div>
       </div>
 
-      <!-- 冷菜 -->
+      <!-- 前菜 -->
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>冷菜</h3>
+        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>前菜<span class="menu-cat-fr">Entrées</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
-            <span class="menu-item-name">数量限定！ブッラータチーズ　生ハム　季節のフルーツ</span>
+            <span class="menu-item-name">鹿児島県産カンパチと蓮根のカルパッチョ 水晶文旦 カルダモン<span class="menu-item-desc">ヴェルガモットでマリネした蓮根と、水晶文旦とカルダモンの風味。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥3,200</span>
+            <span class="menu-item-price">¥1,848</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">カツオのカルパッチョ　焼き茄子のソース</span>
+            <span class="menu-item-name">ルッコラとクレソン、マッシュルームのサラダ<span class="menu-item-desc">生姜と柑橘のビネガーのヴィネグレットで。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,400</span>
+            <span class="menu-item-price">¥1,078</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">馬刺しのカルパッチョ</span>
+            <span class="menu-item-name">苺とサラミ、エスプレッソマスカルポーネ<span class="menu-item-desc">苺の酸味とほろ苦いエスプレッソ風味のマスカルポーネチーズを合わせました。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,500</span>
+            <span class="menu-item-price">¥1,628</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">鴨の燻製　柚子の香り</span>
+            <span class="menu-item-name">フォアグラと自家製パンデピス（1ケ）<span class="menu-item-desc">数種類のスパイスを練り込んだ自家製のスパイスパンと、フォアグラの塩気がワインに合います。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,500</span>
+            <span class="menu-item-price">¥759</span>
           </div>
-        </div>
-      </div>
-
-      <!-- 温菜 -->
-      <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>温菜</h3>
-        <div class="menu-items-list">
+          <div class="menu-item">
+            <span class="menu-item-name">牛ハツのカルパッチョ 山わさびとロメスコソース<span class="menu-item-desc">赤ピーマンのロメスコソースに山わさびとパルミジャーノチーズをたっぷりと。</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥1,958</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">酒盗とストラッチャテッラ<span class="menu-item-desc">酒盗とブラータチーズの中身だけ。意外と赤ワインに合うんです！</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥1,694</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">真鰯のコンフィと秋茄子のラタトゥイユ<span class="menu-item-desc">キャラメリゼした洋梨と林檎のバルサミコをアクセントに。</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥1,848</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">冬の定番！牡蠣と里芋、カリフラワーのグラタン仕立て<span class="menu-item-desc">軽いグラタン仕立て。トリュフ風味。</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥2,398</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">猪と薩摩芋、林檎のポットパイ<span class="menu-item-desc">イノシシの赤ワイン煮込みと林檎のキャラメリゼをパイ生地で蓋をしました。</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥2,728</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">仔羊と大根のトマト煮込み<span class="menu-item-desc">仔羊、大根、パプリカ、ひよこ豆、茸</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥2,398</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">岩手県産ムール貝と白菜のワイン蒸し<span class="menu-item-desc">大粒のムール貝と2年熟成のキタアカリをマリニエール風に仕上げました。</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥1,848</span>
+          </div>
           <div class="menu-item">
             <span class="menu-item-name">鉄板トリュフチーズオムレツ</span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,780</span>
-          </div>
-          <div class="menu-item">
-            <span class="menu-item-name">イカときのこの温かいサラダ　パセリバター</span>
-            <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,780</span>
-          </div>
-          <div class="menu-item">
-            <span class="menu-item-name">旬魚と桜えびと春野菜のアクアパッツァ</span>
-            <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,840</span>
-          </div>
-          <div class="menu-item">
-            <span class="menu-item-name">さつまいもフライドポテト</span>
-            <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥980</span>
-          </div>
-          <div class="menu-item">
-            <span class="menu-item-name">ソフトシェルシュリンプのいそべ揚げ</span>
-            <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,350</span>
+            <span class="menu-item-price">¥1,958</span>
           </div>
         </div>
       </div>
 
-      <!-- メイン -->
+      <!-- 自家製シャルキュトリー -->
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>メイン</h3>
+        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>自家製シャルキュトリー<span class="menu-cat-fr">Charcuterie</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
-            <span class="menu-item-name">牛ほほ肉の赤ワイン煮</span>
+            <span class="menu-item-name">自家製シャルキュトリー盛り合わせ 5種<span class="menu-item-desc">パテ・ド・カンパーニュ、フロマージュ・ド・テート、ホエイ豚バラ肉のハム、国産鶏ムネ肉のハム、ハンガリー産鴨ムネ肉ハムなど、その日の5種盛り合わせ。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥3,200</span>
+            <span class="menu-item-price">¥2,178</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">鴨のポワレ　ごぼう　林檎のソース</span>
+            <span class="menu-item-name">自家製シャルキュトリー盛り合わせ 3種</span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥3,500</span>
+            <span class="menu-item-price">¥1,892</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">北海道産牛イチボのステーキ　ヴァンルージュソースとマスタード</span>
+            <span class="menu-item-name">王道！パテ・ド・カンパーニュ<span class="menu-item-desc">豚の旨味を凝縮。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥3,900</span>
+            <span class="menu-item-price">¥1,089</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">ブータンノワールのテリーヌと林檎のコンポート<span class="menu-item-desc">豚ホホのリエットとフォアグラを豚の血でテリーヌ型で焼き上げました。</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥1,089</span>
           </div>
         </div>
       </div>
 
       <!-- リゾット -->
       <div class="menu-category-block">
-        <h3 class="menu-cat-title" style="padding-left:0;"><span style="display:none;"></span>リゾット</h3>
+        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>リゾット<span class="menu-cat-fr">Risotto</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
-            <span class="menu-item-name">カニといくらのビスクリゾット</span>
+            <span class="menu-item-name">濃厚ビスクリゾット<span class="menu-item-desc">アメリケーヌベースのシンプルな濃厚リゾット。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥2,000</span>
+            <span class="menu-item-price">¥2,178</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">4種のチーズリゾット</span>
+            <span class="menu-item-name">ポルチーニ茸のクリームリゾット トリュフ風味</span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥1,800</span>
+            <span class="menu-item-price">¥2,178</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- パン -->
+      <div class="menu-category-block">
+        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>パン<span class="menu-cat-fr">Pain</span></h3>
+        <div class="menu-items-list">
+          <div class="menu-item">
+            <span class="menu-item-name">焼きたて！フランス産バゲット（1個）</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥220</span>
           </div>
         </div>
       </div>
 
       <!-- デザート -->
       <div class="menu-category-block">
-        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>デザート</h3>
+        <h3 class="menu-cat-title"><span class="menu-cat-dot"></span>デザート<span class="menu-cat-fr">Dessert</span></h3>
         <div class="menu-items-list">
           <div class="menu-item">
-            <span class="menu-item-name">塩キャラメルクレームブリュレ</span>
+            <span class="menu-item-name">濃厚ガトーショコラ<span class="menu-item-desc">クラシックな仕立ての濃厚ガトーショコラ。</span></span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">¥924</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">ヘーゼルナッツ香るバスクチーズケーキ<span class="menu-item-desc">シェフ渾身のチーズケーキ。外は香ばしく中はトロトロです。</span></span>
             <span class="menu-item-dots"></span>
             <span class="menu-item-price">¥1,100</span>
           </div>
           <div class="menu-item">
-            <span class="menu-item-name">マスカルポーネ&amp;バニラアイス　季節のフルーツ</span>
+            <span class="menu-item-name">アイス2種（いちごとアールグレイ）<span class="menu-item-desc">自然な甘みの国産イタリアンジェラート。</span></span>
             <span class="menu-item-dots"></span>
-            <span class="menu-item-price">¥880</span>
+            <span class="menu-item-price">¥858</span>
           </div>
         </div>
       </div>

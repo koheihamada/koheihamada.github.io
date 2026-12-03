@@ -660,7 +660,7 @@
   });
 
   /* --- loader --- */
-  const start = () => { document.body.classList.add('loaded'); document.body.classList.remove('lock'); startSlides(); countIn($$('.hero-stat-num')); };
+  const start = () => { document.body.classList.add('loaded'); document.body.classList.remove('lock'); startSlides(); countIn($$('.hero-stat-num[data-count]')); };
   if (reduce) { start(); } else {
     let done = false; const go = () => { if (done) return; done = true; setTimeout(start, 1300); };
     window.addEventListener('load', go); setTimeout(go, 2600);

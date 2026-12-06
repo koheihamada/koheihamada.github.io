@@ -608,7 +608,7 @@
       <li><a href="/bolero">ホーム</a></li>
       <li><a href="#menu">メニュー</a></li>
       <li><a href="/">会社概要</a></li>
-      <li><a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13182463" class="reserve-btn">ご予約</a></li>
+      <li><a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13182463" class="reserve-btn" data-reservation-link>ご予約</a></li>
     </ul>
   </nav>
 
@@ -620,7 +620,7 @@
       <p class="hero-eyebrow">中目黒 &#8212; 上目黒</p>
       <h1>Bistro<br><em>Bolero</em></h1>
       <p class="hero-sub">四季の食材、自然派ワイン。<br>古民家の静寂に宿る、和と洋の美食体験。</p>
-      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13182463" class="hero-cta">ご予約はこちら</a>
+      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13182463" class="hero-cta" data-reservation-link>ご予約はこちら</a>
     </div>
     <div class="hero-scroll" aria-hidden="true">Scroll</div>
   </section>
@@ -876,7 +876,7 @@
         <a href="tel:0367122390">03-6712-2390</a>
       </div>
       <p class="contact-note">ご予約は予約サイトからがスムーズです。<br>その他のお問い合わせはメールまたはお電話にてお願いいたします。</p>
-      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13182463" class="btn-reserve">ご予約はこちら</a>
+      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13182463" class="btn-reserve" data-reservation-link>ご予約はこちら</a>
     </div>
   </section>
 
@@ -913,5 +913,15 @@
     reveals.forEach(el => observer.observe(el));
   </script>
 
+  <script>
+    document.querySelectorAll('[data-reservation-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'reservation_click', {
+          store_id: 'bolero',
+          booking_provider: 'tabelog'
+        });
+      });
+    });
+  </script>
 </body>
 </html>

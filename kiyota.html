@@ -850,12 +850,13 @@
       <div class="divider" style="margin: 24px auto;"></div>
       <p class="section-body" style="margin: 0 auto; text-align:center;">
         ご予約はお電話またはオンラインにて。<br>
-        当日のご来店も歓迎しております。
+        当日のご来店も歓迎しております。<br>
+        <a href="https://tabelog.com/tokyo/A1318/A131802/13308579/dtlmenu/">料理メニュー・価格を見る（食べログ）</a>
       </p>
       <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13308579"
          target="_blank"
-         class="reserve-cta">
-        オンラインで予約する
+         class="reserve-cta" rel="noopener" data-reservation-link>
+        食べログで予約
       </a>
     </div>
   </section>
@@ -904,6 +905,16 @@
     function closeMenu() {
       document.getElementById('fullscreenMenu').classList.remove('show');
     }
+  </script>
+  <script>
+    document.querySelectorAll('[data-reservation-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'reservation_click', {
+          store_id: 'kiyota',
+          booking_provider: 'tabelog'
+        });
+      });
+    });
   </script>
 </body>
 </html>

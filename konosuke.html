@@ -72,7 +72,7 @@
 
     <section class="delivery" id="delivery"><div class="delivery-inner wrap"><div><span class="eyebrow">Delivery</span><h2>恒之助の味を、ご自宅でも。</h2><p>とんかつや揚げものを、Uber Eatsでご注文いただけます。</p></div><a class="btn uber-btn" href="https://www.ubereats.com/jp-en/store/%E3%81%8B%E3%81%A4%E3%82%84-%E6%81%92%E4%B9%8B%E5%8A%A9-katsuya-konosuke/Xri7TtSKUCSo6Tj7o1qxfg" target="_blank" rel="noopener">Uber Eatsで注文</a></div></section>
 
-    <section class="info" id="access"><div class="wrap info-grid"><div><span class="eyebrow">Visit us</span><h2 class="title">浅草で、<br>揚げたてを。</h2><dl class="details"><dt>店名</dt><dd>かつや 恒之助</dd><dt>住所</dt><dd>東京都台東区浅草2-12-6<br>つくばエクスプレス浅草駅 徒歩1分</dd><dt>営業時間</dt><dd>11:30–15:00<br>17:00–21:00</dd><dt>定休日</dt><dd>水曜日</dd><dt>電話</dt><dd>03-6821-8089</dd><dt>席数</dt><dd>14席・全席禁煙</dd><dt>デリバリー</dt><dd><a href="https://www.ubereats.com/jp-en/store/%E3%81%8B%E3%81%A4%E3%82%84-%E6%81%92%E4%B9%8B%E5%8A%A9-katsuya-konosuke/Xri7TtSKUCSo6Tj7o1qxfg" target="_blank" rel="noopener">Uber Eats</a></dd></dl><div class="actions"><a class="btn" href="tel:0368218089">電話する</a><a class="btn alt" href="https://tabelog.com/tokyo/A1311/A131102/13318864/" target="_blank" rel="noopener">ご予約・詳細</a></div></div><iframe title="かつや 恒之助の地図" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.4497248865223!2d139.79289839999998!3d35.7151567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188faceedca5ab%3A0x6c96f9ee611e979b!2z5rWF6I2JIOOBi-OBpOOChCDmgZLkuYvliqk!5e0!3m2!1sja!2ssg!4v1770869164740!5m2!1sja!2ssg" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section>
+    <section class="info" id="access"><div class="wrap info-grid"><div><span class="eyebrow">Visit us</span><h2 class="title">浅草で、<br>揚げたてを。</h2><dl class="details"><dt>店名</dt><dd>かつや 恒之助</dd><dt>住所</dt><dd>東京都台東区浅草2-12-6<br>つくばエクスプレス浅草駅 徒歩1分</dd><dt>営業時間</dt><dd>11:30–15:00<br>17:00–21:00</dd><dt>定休日</dt><dd>水曜日</dd><dt>電話</dt><dd>03-6821-8089</dd><dt>席数</dt><dd>14席・全席禁煙</dd><dt>デリバリー</dt><dd><a href="https://www.ubereats.com/jp-en/store/%E3%81%8B%E3%81%A4%E3%82%84-%E6%81%92%E4%B9%8B%E5%8A%A9-katsuya-konosuke/Xri7TtSKUCSo6Tj7o1qxfg" target="_blank" rel="noopener">Uber Eats</a></dd></dl><div class="actions"><a class="btn" href="tel:0368218089">電話する</a><a class="btn alt" href="https://tabelog.com/tokyo/A1311/A131102/13318864/" target="_blank" rel="noopener" data-reservation-link>ご予約・詳細</a></div></div><iframe title="かつや 恒之助の地図" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.4497248865223!2d139.79289839999998!3d35.7151567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188faceedca5ab%3A0x6c96f9ee611e979b!2z5rWF6I2JIOOBi-OBpOOChCDmgZLkuYvliqk!5e0!3m2!1sja!2ssg!4v1770869164740!5m2!1sja!2ssg" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section>
   </main>
   <footer><div class="foot wrap"><span>© 2026 KONOSUKE</span><a href="https://www.instagram.com/tonkatsu.konosuke" target="_blank" rel="noopener">Instagram</a></div></footer>
   <script>
@@ -127,6 +127,16 @@
     let currentLang=localStorage.getItem('konosuke-lang')==='en'?'en':'ja';
     document.getElementById('langBtn').addEventListener('click',()=>{currentLang=currentLang==='ja'?'en':'ja';setLanguage(currentLang)});
     setLanguage(currentLang);
+  </script>
+  <script>
+    document.querySelectorAll('[data-reservation-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'reservation_click', {
+          store_id: 'konosuke',
+          booking_provider: 'tabelog'
+        });
+      });
+    });
   </script>
 </body>
 </html>

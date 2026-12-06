@@ -488,7 +488,7 @@ footer a:hover{color:var(--saffron)}
     <h2>今夜、一杯だけでも。</h2>
     <p>平日はランチ12時から、ディナーは17時オープン(日曜・祝日定休)。ネット予約が確実です。混雑時は2時間制となります。</p>
     <div class="btn-row">
-      <a class="btn solid" href="https://tabelog.com/tokyo/A1303/A130302/13122562/" target="_blank" rel="noopener">Webで予約する</a>
+      <a class="btn solid" href="https://tabelog.com/tokyo/A1303/A130302/13122562/" target="_blank" rel="noopener" data-reservation-link>Webで予約する</a>
       <a class="btn" href="tel:0362770027">03-6277-0027</a>
     </div>
   </div>
@@ -505,5 +505,15 @@ footer a:hover{color:var(--saffron)}
   <p>© 2026 Bardebis</p>
 </footer>
 
+  <script>
+    document.querySelectorAll('[data-reservation-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'reservation_click', {
+          store_id: 'bardebis',
+          booking_provider: 'tabelog'
+        });
+      });
+    });
+  </script>
 </body>
 </html>

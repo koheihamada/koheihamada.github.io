@@ -835,7 +835,7 @@
       <li><a href="#menu">メニュー</a></li>
       <li><a href="#wine">ワイン</a></li>
       <li><a href="#info">アクセス</a></li>
-      <li><a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13141729" target="_blank" class="nav-reserve">ご予約</a></li>
+      <li><a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13141729" target="_blank" class="nav-reserve" data-reservation-link>ご予約</a></li>
     </ul>
   </nav>
 
@@ -852,7 +852,7 @@
       <p class="hero-title-ja">屋根裏のパリ食堂</p>
       <div class="hero-divider"></div>
       <p class="hero-desc">目黒川の裏路地に佇む、<br>ナチュラルワインとビストロ料理の小さな食堂</p>
-      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13141729" target="_blank" class="hero-cta">ご予約はこちら</a>
+      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13141729" target="_blank" class="hero-cta" data-reservation-link>ご予約はこちら</a>
     </div>
 
     <div class="hero-scroll">
@@ -1213,7 +1213,7 @@
         href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13141729"
         target="_blank"
         class="reserve-btn"
-      >
+       data-reservation-link>
         ネット予約する
       </a>
       <p class="reserve-phone">
@@ -1277,7 +1277,7 @@
                     href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13141729"
                     target="_blank"
                     style="color:var(--gold);"
-                  >ネット予約はこちら →</a>
+                   data-reservation-link>ネット予約はこちら →</a>
                 </td>
               </tr>
             </tbody>
@@ -1313,10 +1313,20 @@
       <a href="#menu">メニュー</a>
       <a href="#wine">ワイン</a>
       <a href="#info">アクセス</a>
-      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13141729" target="_blank">ご予約</a>
+      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13141729" target="_blank" data-reservation-link>ご予約</a>
     </nav>
     <p class="footer-copy">© 2024 屋根裏のパリ食堂 All Rights Reserved.</p>
   </footer>
 
+  <script>
+    document.querySelectorAll('[data-reservation-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'reservation_click', {
+          store_id: 'yaneuraparis',
+          booking_provider: 'tabelog'
+        });
+      });
+    });
+  </script>
 </body>
 </html>

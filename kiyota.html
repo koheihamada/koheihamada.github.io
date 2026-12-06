@@ -401,6 +401,48 @@
       max-width: 1100px;
     }
 
+    .order-guide {
+      max-width: 1100px;
+      margin-top: 48px;
+      color: var(--bone);
+    }
+
+    .order-guide h3 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.55;
+    }
+
+    .order-guide .meat-grid { margin-top: 24px; }
+
+    .order-steps {
+      list-style-position: inside;
+      border-top: 1px solid var(--ash);
+      margin-top: 28px;
+    }
+
+    .order-steps li {
+      border-bottom: 1px solid var(--ash);
+      padding: 16px 0;
+      line-height: 1.8;
+    }
+
+    .order-steps strong { color: var(--accent); }
+    .order-total { margin-top: 20px; }
+    .order-note { color: var(--fog); font-size: 0.85rem; margin-top: 8px; }
+    .order-note a { color: var(--bone); text-underline-offset: 0.2em; }
+
+    .order-guide .reserve-cta {
+      border-color: var(--accent);
+      margin-top: 22px;
+      padding-inline: clamp(16px, 5vw, 48px);
+    }
+
+    .order-guide .reserve-cta:focus-visible {
+      outline: 2px solid var(--bone);
+      outline-offset: 4px;
+    }
+
     /* ── STORE ── */
     #store {
       background: var(--chalk);
@@ -766,28 +808,41 @@
         旨味と柔らかさが際立つフレッシュな仕入れを、驚きの価格でお届けする。
       </p>
     </div>
-    <div class="meat-grid fade-in">
-      <div class="meat-item">
-        <img src="src/kiyota-3.jpg" alt="ハラミ" />
-        <div class="meat-item-label">
-          ハラミ
-          <span>HARAMI</span>
+    <div class="order-guide" aria-labelledby="first-order">
+      <h3 id="first-order">初めての2人に。タンとハラミの頼み方</h3>
+      <p class="section-body">迷ったら、まずはタンとハラミを一皿ずつ。2人で分けて、気に入った味を追加する頼み方がおすすめです。</p>
+      <div class="meat-grid">
+        <div class="meat-item">
+          <img src="src/kiyota-3.jpg" alt="ハラミ" />
+          <div class="meat-item-label">
+            ハラミ
+            <span>HARAMI</span>
+          </div>
+        </div>
+        <div class="meat-item">
+          <img src="src/kiyota-2.jpg" alt="タン" />
+          <div class="meat-item-label">
+            タン
+            <span>TAN</span>
+          </div>
+        </div>
+        <div class="meat-item">
+          <img src="src/kiyota-4.jpg" alt="盛り合わせ" />
+          <div class="meat-item-label">
+            盛り合わせ
+            <span>ASSORTMENT</span>
+          </div>
         </div>
       </div>
-      <div class="meat-item">
-        <img src="src/kiyota-2.jpg" alt="タン" />
-        <div class="meat-item-label">
-          タン
-          <span>TAN</span>
-        </div>
-      </div>
-      <div class="meat-item">
-        <img src="src/kiyota-4.jpg" alt="盛り合わせ" />
-        <div class="meat-item-label">
-          盛り合わせ
-          <span>ASSORTMENT</span>
-        </div>
-      </div>
+      <ol class="order-steps">
+        <li>まずは <strong>特製ネギ塩牛タン</strong> を一皿 <strong>1,298円</strong>。ネギ塩のタンから始めます。</li>
+        <li>次に <strong>清田のタレハラミ</strong> を一皿 <strong>869円</strong>。塩味のタンとタレ味のハラミを食べ比べられます。</li>
+        <li>もう一皿なら <strong>特製塩仕込みハラミ</strong> <strong>869円</strong>。同じハラミを塩とタレで楽しめます。</li>
+      </ol>
+      <p class="order-total"><strong>最初の2皿で合計2,167円（税込）</strong>。塩ハラミも加えると合計3,036円（税込）。</p>
+      <p class="order-note">料理のみの合計です。写真はタン・ハラミ・盛り合わせの一例です。価格・提供状況は<a href="https://tabelog.com/tokyo/A1318/A131802/13308579/dtlmenu/">食べログの料理メニュー</a>でご確認ください。</p>
+      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13308579"
+         target="_blank" class="reserve-cta" rel="noopener" data-reservation-link>食べログで予約</a>
     </div>
   </section>
 

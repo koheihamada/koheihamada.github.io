@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>せいろと飯と酒 このすけ｜池尻大橋 2026年11月24日オープン</title>
-  <meta name="description" content="池尻大橋に2026年11月24日オープン。旬の野菜や肉、魚介を蒸篭で。せいろ料理と土鍋の飯、それに合う酒の店「このすけ」。" />
+  <title>せいろと飯と酒 このすけ｜池尻大橋のせいろ料理・居酒屋</title>
+  <meta name="description" content="池尻大橋駅から徒歩7分。和牛のすき蒸しやお猪口小籠包、炊き込みご飯とお酒を楽しめる「このすけ」。お品書き・営業時間・ご予約はこちら。" />
   <link rel="canonical" href="https://www.basic-fnb.com/conosuke" />
   <meta property="og:title" content="せいろと飯と酒 このすけ｜池尻大橋" />
   <meta property="og:description" content="池尻大橋に2026年11月24日オープン。せいろ料理と飯と酒の店。" />
@@ -257,7 +257,7 @@
           <h2>お品書き</h2>
           <p class="season">秋の献立</p>
         </div>
-        <p class="note">価格は近日掲載します。<br>内容は季節や仕入れにより変わります。</p>
+        <p class="note">最新の価格とコースは<a href="https://tabelog.com/tokyo/A1317/A131705/13328775/">食べログでご確認ください</a>。<br>内容は季節や仕入れにより変わります。</p>
       </div>
 
       <div class="seiro">
@@ -346,16 +346,16 @@
       <div>
       <dl>
         <dt>店名</dt><dd>せいろと飯と酒 このすけ</dd>
-        <dt>住所</dt><dd>東京都目黒区大橋1-7-12 協立ハイツ<br><a href="https://www.google.com/maps/search/?api=1&amp;query=35.6501306,139.6894823" target="_blank" rel="noopener">Googleマップで開く ↗</a></dd>
+        <dt>住所</dt><dd>東京都目黒区大橋1-7-12 協立ハイツ B1F<br><a href="https://www.google.com/maps/search/?api=1&amp;query=35.6501306,139.6894823" target="_blank" rel="noopener">Googleマップで開く ↗</a></dd>
         <dt>アクセス</dt><dd>東急田園都市線「池尻大橋駅」徒歩7分</dd>
         <dt>電話番号</dt><dd><a href="tel:0368200799">03-6820-0799</a></dd>
         <dt>オープン</dt><dd>2026年11月24日（火）</dd>
         <dt>営業時間</dt><dd>17:30〜23:00</dd>
         <dt>定休日</dt><dd>日曜日</dd>
         <dt>席数</dt><dd>30〜40席</dd>
-        <dt>食べログ</dt><dd><a href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener">店舗ページを見る ↗</a></dd>
+        <dt>食べログ</dt><dd><a href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link>空席・ネット予約 ↗</a></dd>
       </dl>
-      <div class="actions"><a class="btn" href="tel:0368200799">電話する</a><a class="btn alt" href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener">食べログで見る</a></div>
+      <div class="actions"><a class="btn" href="tel:0368200799">電話する</a><a class="btn alt" href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link>食べログで予約</a></div>
       </div>
       <figure class="access-sign"><img src="/src/conosuke/sign.jpg" alt="協立ハイツ前に立つ「居酒屋 このすけ」の看板" width="702" height="1400" loading="lazy"><figcaption>協立ハイツの白い看板が目印です</figcaption></figure>
       </div>
@@ -407,6 +407,16 @@
       box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); start(); } x0 = null; });
       start();
     })();
+  </script>
+  <script>
+    document.querySelectorAll('[data-reservation-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'reservation_click', {
+          store_id: 'conosuke',
+          booking_provider: 'tabelog'
+        });
+      });
+    });
   </script>
 </body>
 </html>

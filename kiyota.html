@@ -403,44 +403,122 @@
 
     .order-guide {
       max-width: 1100px;
-      margin-top: 48px;
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 64px;
+      padding: 56px;
+      background: var(--carbon);
+      border: 1px solid rgba(200,184,154,0.18);
+      position: relative;
       color: var(--bone);
     }
-
+    .order-guide::before {
+      content: 'FIRST ORDER';
+      position: absolute;
+      top: -0.55em;
+      left: 48px;
+      padding: 0 14px;
+      background: var(--charcoal);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--accent);
+    }
     .order-guide h3 {
       font-family: 'Shippori Mincho', serif;
-      font-size: clamp(1.35rem, 3vw, 2rem);
-      line-height: 1.55;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
     }
-
-    .order-guide .meat-grid { margin-top: 24px; }
-
+    .order-guide h3 em { font-style: normal; color: var(--accent); }
+    .order-guide .section-body { max-width: none; }
     .order-steps {
-      list-style-position: inside;
-      border-top: 1px solid var(--ash);
-      margin-top: 28px;
+      list-style: none;
+      position: relative;
+      counter-reset: step;
     }
-
-    .order-steps li {
-      border-bottom: 1px solid var(--ash);
-      padding: 16px 0;
-      line-height: 1.8;
+    .order-steps::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 18px;
+      bottom: 18px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent-dark), rgba(138,122,98,0.15));
     }
-
-    .order-steps strong { color: var(--accent); }
-    .order-total { margin-top: 20px; }
-    .order-note { color: var(--fog); font-size: 0.85rem; margin-top: 8px; }
-    .order-note a { color: var(--bone); text-underline-offset: 0.2em; }
-
+    .order-step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 24px;
+      padding: 18px 0 26px;
+    }
+    .order-step + .order-step { border-top: 1px solid rgba(58,58,53,0.6); }
+    .step-no {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-dark);
+      background: var(--carbon);
+      display: grid;
+      place-items: center;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 0.95rem;
+      color: var(--accent);
+      position: relative;
+    }
+    .step-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      color: var(--smoke);
+      margin-bottom: 6px;
+    }
+    .step-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .step-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.15rem, 1.9vw, 1.4rem);
+      letter-spacing: 0.06em;
+      color: var(--bone);
+    }
+    .step-price {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.15rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .step-price small { font-size: 0.7rem; margin-left: 2px; color: var(--fog); }
+    .order-step p {
+      font-size: 0.82rem;
+      line-height: 1.9;
+      color: var(--fog);
+      margin-top: 8px;
+      letter-spacing: 0.04em;
+    }
+    .order-note { color: var(--smoke); font-size: 0.72rem; line-height: 1.9; margin-top: 28px; }
+    .order-note a { color: var(--fog); text-underline-offset: 0.2em; }
     .order-guide .reserve-cta {
+      background: var(--accent);
+      color: var(--charcoal);
       border-color: var(--accent);
-      margin-top: 22px;
-      padding-inline: clamp(16px, 5vw, 48px);
+      margin-top: 32px;
+      padding-inline: clamp(24px, 4vw, 48px);
     }
-
-    .order-guide .reserve-cta:focus-visible {
-      outline: 2px solid var(--bone);
-      outline-offset: 4px;
+    .order-guide .reserve-cta:hover { background: var(--bone); border-color: var(--bone); }
+    .order-guide .reserve-cta:focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; }
+    @media (max-width: 768px) {
+      .order-guide { grid-template-columns: 1fr; gap: 36px; padding: 44px 22px 36px; margin-top: 56px; }
+      .order-guide::before { left: 18px; }
+      .order-step { grid-template-columns: 40px 1fr; gap: 16px; }
+      .step-no { width: 40px; height: 40px; font-size: 0.85rem; }
+      .order-steps::before { left: 19px; }
+      .step-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .step-name { font-size: 1.08rem; letter-spacing: 0.02em; white-space: nowrap; }
     }
 
     /* ── STORE ── */
@@ -808,41 +886,57 @@
         旨味と柔らかさが際立つフレッシュな仕入れを、驚きの価格でお届けする。
       </p>
     </div>
-    <div class="order-guide" aria-labelledby="first-order">
-      <h3 id="first-order">初めての2人に。タンとハラミの頼み方</h3>
-      <p class="section-body">迷ったら、まずはタンとハラミを一皿ずつ。2人で分けて、気に入った味を追加する頼み方がおすすめです。</p>
-      <div class="meat-grid">
-        <div class="meat-item">
-          <img src="src/kiyota-3.jpg" alt="ハラミ" />
-          <div class="meat-item-label">
-            ハラミ
-            <span>HARAMI</span>
-          </div>
-        </div>
-        <div class="meat-item">
-          <img src="src/kiyota-2.jpg" alt="タン" />
-          <div class="meat-item-label">
-            タン
-            <span>TAN</span>
-          </div>
-        </div>
-        <div class="meat-item">
-          <img src="src/kiyota-4.jpg" alt="盛り合わせ" />
-          <div class="meat-item-label">
-            盛り合わせ
-            <span>ASSORTMENT</span>
-          </div>
-        </div>
+    <div class="meat-grid fade-in">
+      <div class="meat-item">
+        <img src="src/kiyota-3.jpg" alt="ハラミ" loading="lazy" />
+        <div class="meat-item-label">ハラミ<span>HARAMI</span></div>
       </div>
-      <ol class="order-steps">
-        <li>まずは <strong>特製ネギ塩牛タン</strong> を一皿 <strong>1,298円</strong>。ネギ塩のタンから始めます。</li>
-        <li>次に <strong>清田のタレハラミ</strong> を一皿 <strong>869円</strong>。塩味のタンとタレ味のハラミを食べ比べられます。</li>
-        <li>もう一皿なら <strong>特製塩仕込みハラミ</strong> <strong>869円</strong>。同じハラミを塩とタレで楽しめます。</li>
-      </ol>
-      <p class="order-total"><strong>最初の2皿で合計2,167円（税込）</strong>。塩ハラミも加えると合計3,036円（税込）。</p>
-      <p class="order-note">料理のみの合計です。写真はタン・ハラミ・盛り合わせの一例です。価格・提供状況は<a href="https://tabelog.com/tokyo/A1318/A131802/13308579/dtlmenu/">食べログの料理メニュー</a>でご確認ください。</p>
-      <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13308579"
-         target="_blank" class="reserve-cta" rel="noopener" data-reservation-link data-cta-location="order_guide">食べログで予約</a>
+      <div class="meat-item">
+        <img src="src/kiyota-2.jpg" alt="タン" loading="lazy" />
+        <div class="meat-item-label">タン<span>TAN</span></div>
+      </div>
+      <div class="meat-item">
+        <img src="src/kiyota-4.jpg" alt="盛り合わせ" loading="lazy" />
+        <div class="meat-item-label">盛り合わせ<span>ASSORTMENT</span></div>
+      </div>
+    </div>
+
+    <div class="order-guide fade-in" aria-labelledby="first-order">
+      <div>
+        <h3 id="first-order">初めての2人に。<br><em>タンとハラミ</em>の頼み方</h3>
+        <p class="section-body">迷ったら、まずはタンとハラミを一皿ずつ。2人で分けて、気に入った味を追加する頼み方がおすすめです。</p>
+        <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13308579"
+           target="_blank" class="reserve-cta" rel="noopener" data-reservation-link data-cta-location="order_guide">食べログで予約</a>
+      </div>
+      <div>
+        <ol class="order-steps">
+          <li class="order-step">
+            <span class="step-no">一</span>
+            <div>
+              <p class="step-tag">まずは</p>
+              <div class="step-head"><span class="step-name">特製ネギ塩牛タン</span><span class="step-price">1,298<small>円</small></span></div>
+              <p>ネギ塩のタンから始めます。</p>
+            </div>
+          </li>
+          <li class="order-step">
+            <span class="step-no">二</span>
+            <div>
+              <p class="step-tag">次に</p>
+              <div class="step-head"><span class="step-name">清田のタレハラミ</span><span class="step-price">869<small>円</small></span></div>
+              <p>塩味のタンと、タレ味のハラミを食べ比べ。</p>
+            </div>
+          </li>
+          <li class="order-step">
+            <span class="step-no">三</span>
+            <div>
+              <p class="step-tag">もう一皿なら</p>
+              <div class="step-head"><span class="step-name">特製塩仕込みハラミ</span><span class="step-price">869<small>円</small></span></div>
+              <p>同じハラミを、塩とタレで楽しめます。</p>
+            </div>
+          </li>
+        </ol>
+        <p class="order-note">価格は税込です。価格・提供状況は<a href="https://tabelog.com/tokyo/A1318/A131802/13308579/dtlmenu/" target="_blank" rel="noopener">食べログの料理メニュー</a>でご確認ください。</p>
+      </div>
     </div>
   </section>
 

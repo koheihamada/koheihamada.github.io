@@ -516,5 +516,12 @@ footer a:hover{color:var(--saffron)}
       });
     });
   </script>
+  <script>
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'phone_click', { store_id: 'bardebis', link_text: link.textContent.trim().slice(0, 40) });
+      });
+    });
+  </script>
 </body>
 </html>

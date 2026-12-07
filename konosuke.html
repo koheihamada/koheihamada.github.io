@@ -35,7 +35,7 @@
     gtag('js', new Date());
     gtag('config', 'G-5CV445LCX0');
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"かつや 恒之助","alternateName":"KONOSUKE","url":"https://www.basic-fnb.com/konosuke","hasMenu":"https://www.basic-fnb.com/konosuke#menu","description":"丁寧な火入れと生パン粉の衣にこだわる、浅草のとんかつ・揚げ専門店。","address":{"@type":"PostalAddress","streetAddress":"浅草2-12-6","addressLocality":"台東区","addressRegion":"東京都","postalCode":"111-0032","addressCountry":"JP"},"telephone":"+81-3-6821-8089","servesCuisine":"Japanese","priceRange":"¥¥","openingHours":["Mo-Tu 11:30-15:00","Mo-Tu 17:00-21:00","Th-Su 11:30-15:00","Th-Su 17:00-21:00"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"かつや 恒之助","alternateName":"KONOSUKE","url":"https://www.basic-fnb.com/konosuke","hasMenu":"https://www.basic-fnb.com/konosuke#menu","description":"丁寧な火入れと生パン粉の衣にこだわる、浅草のとんかつ・揚げ専門店。","address":{"@type":"PostalAddress","streetAddress":"浅草2-12-6","addressLocality":"台東区","addressRegion":"東京都","postalCode":"111-0032","addressCountry":"JP"},"telephone":"+81-3-6821-8089","servesCuisine":"Japanese","priceRange":"¥¥","openingHours":["Mo-Tu 11:30-15:00","Mo-Tu 17:00-21:00","Th-Su 11:30-15:00","Th-Su 17:00-21:00"],"image":"https://www.basic-fnb.com/src/rosekatsu.jpg","sameAs":["https://www.instagram.com/tonkatsu.konosuke","https://tabelog.com/tokyo/A1311/A131102/13318864/"]}</script>
   <style>
     :root{--ink:#201d18;--paper:#f5f0e6;--paper2:#ebe2d2;--red:#9f2d24;--gold:#a7824d;--line:#d7cbb9;--max:1160px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.9;letter-spacing:.04em}a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto}
@@ -135,6 +135,13 @@
           store_id: 'konosuke',
           booking_provider: 'tabelog'
         });
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'phone_click', { store_id: 'konosuke', link_text: link.textContent.trim().slice(0, 40) });
       });
     });
   </script>

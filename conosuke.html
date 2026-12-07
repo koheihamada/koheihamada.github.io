@@ -195,6 +195,7 @@
     "streetAddress": "大橋1-7-12 協立ハイツ B1F",
     "addressLocality": "目黒区",
     "addressRegion": "東京都",
+    "postalCode": "153-0044",
     "addressCountry": "JP"
   },
   "openingHoursSpecification": {
@@ -210,7 +211,11 @@
     "opens": "17:30",
     "closes": "23:00"
   },
-  "hasMenu": "https://www.basic-fnb.com/conosuke#menu"
+  "hasMenu": "https://www.basic-fnb.com/conosuke#menu",
+  "image": "https://www.basic-fnb.com/src/conosuke/og.jpg",
+  "sameAs": [
+    "https://tabelog.com/tokyo/A1317/A131705/13328775/"
+  ]
 }
   </script>
 </head>
@@ -481,6 +486,13 @@
           booking_provider: 'tabelog',
           cta_location: link.dataset.ctaLocation
         });
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'phone_click', { store_id: 'conosuke', link_text: link.textContent.trim().slice(0, 40) });
       });
     });
   </script>

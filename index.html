@@ -39,6 +39,7 @@
     gtag('config', 'G-5CV445LCX0');
   </script>
  
+  <link rel="preload" as="image" href="/src/top/hero-1.jpg" fetchpriority="high">
   <style>
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     :root {
@@ -138,12 +139,12 @@
 
     /* ===== Marquee ===== */
     .marquee { overflow:hidden; background:var(--ink); padding:28px 0 22px; }
-    .marquee-track { display:flex; width:max-content; animation:slide 60s linear infinite; }
+    .marquee-track { display:flex; width:max-content; animation:slide 120s linear infinite; }
     .marquee:hover .marquee-track { animation-play-state:paused; }
     .marquee-track figure { width:clamp(220px,24vw,340px); aspect-ratio:4/3; margin-right:16px; overflow:hidden; border-radius:4px; flex:none; }
     .marquee-track img { width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--ease); }
     .marquee-track figure:hover img { transform:scale(1.08); }
-    .marquee-text { display:flex; width:max-content; animation:slide 40s linear infinite reverse; margin-top:22px; font-family:var(--display); font-style:italic; font-size:clamp(40px,6vw,84px); line-height:1.1; color:transparent; -webkit-text-stroke:1px rgba(244,241,236,.35); white-space:nowrap; }
+    .marquee-text { display:flex; width:max-content; animation:slide 80s linear infinite reverse; margin-top:22px; font-family:var(--display); font-style:italic; font-size:clamp(40px,6vw,84px); line-height:1.1; color:transparent; -webkit-text-stroke:1px rgba(244,241,236,.35); white-space:nowrap; }
     .marquee-text span { padding-right:.6em; }
     .marquee-text b { font-weight:400; color:var(--ember); -webkit-text-stroke:0; padding-right:.6em; }
     @keyframes slide { to { transform:translateX(-50%); } }
@@ -391,12 +392,12 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-slides">
-    <img src="/src/bolero-4.jpg" alt="" data-cap="Bistro Bolero — 中目黒">
-    <img src="/src/kiyota-7.jpg" alt="" data-cap="清田焼肉店 — 下北沢">
-    <img src="/src/donabe.jpg" alt="" data-cap="弥之助 — 中目黒">
-    <img src="/src/hirekatsu2.jpg" alt="" data-cap="かつや 恒之助 — 浅草">
-    <img src="/src/paella-burrata.jpg" alt="" data-cap="Bardebis — 恵比寿">
-    <img src="/src/conosuke/hero-sukimushi.jpg" alt="" data-cap="このすけ — 池尻大橋">
+    <img src="/src/top/hero-1.jpg" alt="" fetchpriority="high" decoding="async" data-cap="Bistro Bolero — 中目黒">
+    <img data-src="/src/top/hero-2.jpg" alt="" decoding="async" data-cap="清田焼肉店 — 下北沢">
+    <img data-src="/src/top/hero-3.jpg" alt="" decoding="async" data-cap="弥之助 — 中目黒">
+    <img data-src="/src/top/hero-4.jpg" alt="" decoding="async" data-cap="かつや 恒之助 — 浅草">
+    <img data-src="/src/top/hero-5.jpg" alt="" decoding="async" data-cap="Bardebis — 恵比寿">
+    <img data-src="/src/top/hero-6.jpg" alt="" decoding="async" data-cap="このすけ — 池尻大橋">
   </div>
   <div class="hero-inner">
     <p class="hero-eyebrow"><span>F&amp;B Group — Tokyo</span></p>
@@ -423,16 +424,16 @@
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <figure><img src="/src/bolero-6.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/kiyota-3.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/conosuke/dish-shoronpo.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/gyukatsu.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/paella-ayu.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/bolero-11.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/kiyota-2.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/aji-fry.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/bardebis-omelet.jpg" alt="" loading="lazy"></figure>
-    <figure><img src="/src/conosuke/dish-rice.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="/src/top/t-bolero-6.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-kiyota-3.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-dish-shoronpo.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-gyukatsu.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-paella-ayu.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-bolero-11.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-kiyota-2.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-aji-fry.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-bardebis-omelet.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure><img src="/src/top/t-dish-rice.jpg" alt="" loading="lazy" decoding="async"></figure>
   </div>
   <div class="marquee-text"><span>Inherit</span><b>·</b><span>Rekindle</span><b>·</b><span>Tokyo F&amp;B</span><b>·</b><span>Inherit</span><b>·</b><span>Rekindle</span><b>·</b><span>Tokyo F&amp;B</span><b>·</b></div>
 </div>
@@ -451,8 +452,8 @@
       </div>
     </div>
     <div class="about-photos">
-      <figure class="ph wide" data-reveal="mask"><img src="/src/bolero-2.jpg" alt="Bistro Boleroの店内" data-parallax="0.12" loading="lazy"><figcaption>Bistro Bolero</figcaption></figure>
-      <figure class="ph tall" data-reveal="mask" style="--d:.15s"><img src="/src/conosuke/room-lantern.jpg" alt="このすけの店内" data-parallax="0.2" loading="lazy"><figcaption>このすけ</figcaption></figure>
+      <figure class="ph wide" data-reveal="mask"><img src="/src/top/p-bolero-2.jpg" alt="Bistro Boleroの店内" data-parallax="0.12" loading="lazy"><figcaption>Bistro Bolero</figcaption></figure>
+      <figure class="ph tall" data-reveal="mask" style="--d:.15s"><img src="/src/top/p-room-lantern.jpg" alt="このすけの店内" data-parallax="0.2" loading="lazy"><figcaption>このすけ</figcaption></figure>
     </div>
   </div>
 </section>
@@ -484,36 +485,36 @@
     <div class="sec-head" data-reveal="fade"><span class="num">03</span><span>Portfolio</span><span class="rule"></span></div>
     <p class="pf-intro lines" data-lines><span class="ln"><span style="--i:0">受け継いだ店と、ゼロから立ち上げた店。</span></span><span class="ln"><span style="--i:1">それぞれに文脈があり、それぞれに覚悟がある。</span></span></p>
     <div class="pf-list">
-      <a href="/bolero" class="pf-item" data-img="/src/bolero-12.jpg" data-reveal="up">
-        <div class="pf-thumb"><img src="/src/bolero-12.jpg" alt="" loading="lazy"></div>
+      <a href="/bolero" class="pf-item" data-img="/src/top/t-bolero-12.jpg" data-reveal="up">
+        <div class="pf-thumb"><img src="/src/top/t-bolero-12.jpg" alt="" loading="lazy" decoding="async"></div>
         <span class="pf-num">I</span>
         <div><div class="pf-name">Bistro Bolero</div><div class="pf-meta">中目黒 · ビストロ <span class="pf-tag">承継</span></div></div>
         <p class="pf-desc">中目黒の路地裏に構える小さなビストロ。ワインと料理が、カジュアルに交差する夜。</p>
         <span class="pf-arrow">→</span>
       </a>
-      <a href="/kiyota" class="pf-item" data-img="/src/kiyota-4.jpg" data-reveal="up">
-        <div class="pf-thumb"><img src="/src/kiyota-4.jpg" alt="" loading="lazy"></div>
+      <a href="/kiyota" class="pf-item" data-img="/src/top/t-kiyota-4.jpg" data-reveal="up">
+        <div class="pf-thumb"><img src="/src/top/t-kiyota-4.jpg" alt="" loading="lazy" decoding="async"></div>
         <span class="pf-num">II</span>
         <div><div class="pf-name jp">清田焼肉店</div><div class="pf-meta">下北沢 · 焼肉 <span class="pf-tag">立上げ</span></div></div>
         <p class="pf-desc">街に根づいてきた焼肉店の火を、引き継いだ。「ちゃんと美味しい」を守り続ける。</p>
         <span class="pf-arrow">→</span>
       </a>
-      <a href="/yanosuke" class="pf-item" data-img="/src/donabe.jpg" data-reveal="up">
-        <div class="pf-thumb"><img src="/src/donabe.jpg" alt="" loading="lazy"></div>
+      <a href="/yanosuke" class="pf-item" data-img="/src/top/t-donabe.jpg" data-reveal="up">
+        <div class="pf-thumb"><img src="/src/top/t-donabe.jpg" alt="" loading="lazy" decoding="async"></div>
         <span class="pf-num">III</span>
         <div><div class="pf-name jp">弥之助</div><div class="pf-meta">中目黒 · 日本料理 <span class="pf-tag">立上げ</span></div></div>
         <p class="pf-desc">土鍋ご飯と丁寧な和食。隠れ家という言葉が、ここでは本当に似合う。</p>
         <span class="pf-arrow">→</span>
       </a>
-      <a href="/konosuke" class="pf-item" data-img="/src/rosekatsu.jpg" data-reveal="up">
-        <div class="pf-thumb"><img src="/src/rosekatsu.jpg" alt="" loading="lazy"></div>
+      <a href="/konosuke" class="pf-item" data-img="/src/top/t-rosekatsu.jpg" data-reveal="up">
+        <div class="pf-thumb"><img src="/src/top/t-rosekatsu.jpg" alt="" loading="lazy" decoding="async"></div>
         <span class="pf-num">IV</span>
         <div><div class="pf-name jp">かつや 恒之助</div><div class="pf-meta">浅草 · とんかつ <span class="pf-tag">立上げ</span></div></div>
         <p class="pf-desc">一枚に、覚悟を込める。素材と火入れで、ただそれだけで勝負するとんかつ専門店。</p>
         <span class="pf-arrow">→</span>
       </a>
-      <a href="/bardebis" class="pf-item" data-img="/src/paella-beef.jpg" data-reveal="up">
-        <div class="pf-thumb"><img src="/src/paella-beef.jpg" alt="" loading="lazy"></div>
+      <a href="/bardebis" class="pf-item" data-img="/src/top/t-paella-beef.jpg" data-reveal="up">
+        <div class="pf-thumb"><img src="/src/top/t-paella-beef.jpg" alt="" loading="lazy" decoding="async"></div>
         <span class="pf-num">V</span>
         <div><div class="pf-name">Bardebis</div><div class="pf-meta">恵比寿 · ビストロスパニッシュ <span class="pf-tag">承継</span></div></div>
         <p class="pf-desc">和のテイストを少しだけ入れた、気軽に使えるビストロスパニッシュ。</p>
@@ -525,8 +526,8 @@
         <p class="pf-desc">店名非公開の店舗を運営。</p>
         <span class="pf-arrow">—</span>
       </div>
-      <a href="/conosuke" class="pf-item" data-img="/src/conosuke/dish-rice.jpg" data-reveal="up">
-        <div class="pf-thumb"><img src="/src/conosuke/dish-rice.jpg" alt="" loading="lazy"></div>
+      <a href="/conosuke" class="pf-item" data-img="/src/top/t-dish-rice.jpg" data-reveal="up">
+        <div class="pf-thumb"><img src="/src/top/t-dish-rice.jpg" alt="" loading="lazy" decoding="async"></div>
         <span class="pf-num">VII</span>
         <div><div class="pf-name jp">このすけ</div><div class="pf-meta">池尻大橋 · せいろ料理 <span class="pf-tag">立上げ</span></div></div>
         <p class="pf-desc">せいろと飯と酒。2026年11月、池尻大橋にオープン。</p>
@@ -600,8 +601,8 @@
         <a href="/recruit" class="rc-link">給与・条件など募集要項を見る →</a>
       </div>
       <div class="rc-photos">
-        <figure class="ph p1" data-reveal="mask"><img src="/src/kiyota-5.jpg" alt="清田焼肉店のカウンター" data-parallax="0.1" loading="lazy"></figure>
-        <figure class="ph p2" data-reveal="wipe" style="--d:.2s"><img src="/src/counter-seat.jpg" alt="弥之助のカウンター席" data-parallax="0.18" loading="lazy"></figure>
+        <figure class="ph p1" data-reveal="mask"><img src="/src/top/p-kiyota-5.jpg" alt="清田焼肉店のカウンター" data-parallax="0.1" loading="lazy"></figure>
+        <figure class="ph p2" data-reveal="wipe" style="--d:.2s"><img src="/src/top/p-counter-seat.jpg" alt="弥之助のカウンター席" data-parallax="0.18" loading="lazy"></figure>
       </div>
     </div>
     <div class="positions">
@@ -662,8 +663,12 @@
   /* --- loader --- */
   const start = () => { document.body.classList.add('loaded'); document.body.classList.remove('lock'); startSlides(); countIn($$('.hero-stat-num[data-count]')); };
   if (reduce) { start(); } else {
-    let done = false; const go = () => { if (done) return; done = true; setTimeout(start, 1300); };
-    window.addEventListener('load', go); setTimeout(go, 2600);
+    // 最初の写真が届き次第（最短0.9秒・最長2秒）で開く。他の画像は待たない
+    let done = false; const go = () => { if (done) return; done = true; start(); };
+    const minWait = new Promise(r => setTimeout(r, 900));
+    const first = $('.hero-slides img');
+    const firstReady = (first.complete && first.naturalWidth) ? Promise.resolve() : new Promise(r => { first.addEventListener('load', r, { once: true }); first.addEventListener('error', r, { once: true }); });
+    Promise.all([minWait, firstReady]).then(go); setTimeout(go, 2000);
   }
 
   /* --- hero slideshow --- */
@@ -673,7 +678,7 @@
   const dots = $$('button', dotsWrap);
   function show(i) {
     slides[cur].classList.remove('on'); dots[cur].classList.remove('on');
-    cur = (i + slides.length) % slides.length;
+    cur = (i + slides.length) % slides.length; loadSlide(slides[cur]);
     slides[cur].classList.add('on'); void dots[cur].offsetWidth; dots[cur].classList.add('on');
     const old = $('span', cap), nw = document.createElement('span');
     nw.textContent = slides[cur].dataset.cap; nw.className = 'in'; cap.appendChild(nw);
@@ -681,7 +686,8 @@
     requestAnimationFrame(() => requestAnimationFrame(() => nw.classList.remove('in')));
     clearTimeout(timer); if (!reduce) timer = setTimeout(() => show(cur + 1), 5500);
   }
-  function startSlides() { slides[0].classList.add('on'); dots[0].classList.add('on'); if (!reduce) timer = setTimeout(() => show(1), 5500); }
+  function loadSlide(img) { if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }
+  function startSlides() { setTimeout(() => slides.forEach(loadSlide), 1200); slides[0].classList.add('on'); dots[0].classList.add('on'); if (!reduce) timer = setTimeout(() => show(1), 5500); }
 
   /* --- count up --- */
   function countIn(els) {
@@ -694,6 +700,9 @@
       el.textContent = fmt(0); requestAnimationFrame(tick);
     });
   }
+
+  /* --- marquee: duplicate for seamless loop --- */
+  $$('.marquee-track, .marquee-text').forEach(t => t.innerHTML += t.innerHTML);
 
   /* --- reveal on scroll --- */
   const io = new IntersectionObserver(es => es.forEach(e => {

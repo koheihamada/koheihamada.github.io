@@ -842,7 +842,7 @@
       <p class="order-total"><strong>最初の2皿で合計2,167円（税込）</strong>。塩ハラミも加えると合計3,036円（税込）。</p>
       <p class="order-note">料理のみの合計です。写真はタン・ハラミ・盛り合わせの一例です。価格・提供状況は<a href="https://tabelog.com/tokyo/A1318/A131802/13308579/dtlmenu/">食べログの料理メニュー</a>でご確認ください。</p>
       <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13308579"
-         target="_blank" class="reserve-cta" rel="noopener" data-reservation-link>食べログで予約</a>
+         target="_blank" class="reserve-cta" rel="noopener" data-reservation-link data-cta-location="order_guide">食べログで予約</a>
     </div>
   </section>
 
@@ -910,7 +910,7 @@
       </p>
       <a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13308579"
          target="_blank"
-         class="reserve-cta" rel="noopener" data-reservation-link>
+         class="reserve-cta" rel="noopener" data-reservation-link data-cta-location="reservation_section">
         食べログで予約
       </a>
     </div>
@@ -966,7 +966,8 @@
       link.addEventListener('click', function () {
         gtag('event', 'reservation_click', {
           store_id: 'kiyota',
-          booking_provider: 'tabelog'
+          booking_provider: 'tabelog',
+          cta_location: link.dataset.ctaLocation
         });
       });
     });

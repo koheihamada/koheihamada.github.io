@@ -111,6 +111,13 @@
     .menu-head { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:16px; margin-bottom:48px; }
     .season { font-size:13px; letter-spacing:.3em; color:var(--red); }
     .note { font-size:12px; color:var(--mute); }
+    .order-guide { background:var(--paper); border:1px solid var(--rule); padding:clamp(20px,4vw,40px); margin-bottom:32px; }
+    .order-guide h3 { font-size:clamp(22px,3vw,32px); line-height:1.5; margin-bottom:12px; }
+    .order-guide ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; list-style-position:inside; margin:20px 0; }
+    .order-guide li::marker { color:var(--red); font-weight:600; }
+    .order-guide img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin-bottom:10px; }
+    .order-guide .actions { margin-top:20px; }
+    @media (max-width:640px) { .order-guide ol { grid-template-columns:1fr; } }
     .seiro { background:var(--paper); border:1px solid var(--rule); padding:40px; margin-bottom:56px; }
     .seiro .cat ul { columns:2; column-gap:56px; }
     .cats { display:grid; grid-template-columns:1fr 1fr; gap:56px 72px; }
@@ -291,6 +298,33 @@
         <p class="note">最新の価格とコースは<a href="https://tabelog.com/tokyo/A1317/A131705/13328775/">食べログでご確認ください</a>。<br>内容は季節や仕入れにより変わります。</p>
       </div>
 
+      <section class="order-guide" aria-labelledby="first-order">
+        <h3 id="first-order">初めての2人に。せいろ料理の頼み方</h3>
+        <p>小籠包は1人1個。すき蒸しと〆のご飯は2人で取り分けて、このすけの名物をお楽しみください。</p>
+        <ol>
+          <li>
+            <img src="/src/conosuke/dish-shoronpo.jpg" alt="蒸篭に入ったお猪口の小籠包" width="1400" height="1050" loading="lazy">
+            <strong>包まない お猪口小籠包</strong>
+            <p>まずは小籠包を1人1個。1個220円、2個で440円。</p>
+          </li>
+          <li>
+            <img src="/src/conosuke/hero-sukimushi.jpg" alt="丸い蒸篭で蒸した和牛のすき蒸しと卵黄" width="1050" height="1400" loading="lazy">
+            <strong>和牛のすき蒸し</strong>
+            <p>すき焼きの味わいをせいろで。1皿2,068円を2人で。</p>
+          </li>
+          <li>
+            <img src="/src/conosuke/dish-rice.jpg" alt="鮭いくらと塩辛の炊き込みご飯" width="1400" height="1050" loading="lazy">
+            <strong>鮭いくらと塩辛の炊き込みご飯</strong>
+            <p>〆は炊き込みご飯を1皿。2,178円。</p>
+          </li>
+        </ol>
+        <p><strong>2人分の料理合計 4,686円（税込）</strong></p>
+        <p class="note">表示価格は税込です。ドリンク・お通しは含みません。<a href="https://tabelog.com/tokyo/A1317/A131705/13328775/dtlmenu/">最新の料理メニューを見る（食べログ）</a></p>
+        <div class="actions">
+          <a class="btn" href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link data-cta-location="order_guide">食べログで予約</a>
+        </div>
+      </section>
+
       <div class="seiro">
       <section class="cat">
         <h3><span class="jp">蒸篭</span><span class="en">Seiro</span></h3>
@@ -384,9 +418,9 @@
         <dt>営業時間</dt><dd>17:30〜23:00</dd>
         <dt>定休日</dt><dd>日曜日</dd>
         <dt>席数</dt><dd>30〜40席</dd>
-        <dt>食べログ</dt><dd><a href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link>空席・ネット予約 ↗</a></dd>
+        <dt>食べログ</dt><dd><a href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link data-cta-location="access_details">空席・ネット予約 ↗</a></dd>
       </dl>
-      <div class="actions"><a class="btn" href="tel:0368200799">電話する</a><a class="btn alt" href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link>食べログで予約</a></div>
+      <div class="actions"><a class="btn" href="tel:0368200799">電話する</a><a class="btn alt" href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link data-cta-location="access_buttons">食べログで予約</a></div>
       </div>
       <figure class="access-sign"><img src="/src/conosuke/sign.jpg" alt="協立ハイツ前に立つ「居酒屋 このすけ」の看板" width="702" height="1400" loading="lazy"><figcaption>協立ハイツの白い看板が目印です</figcaption></figure>
       </div>
@@ -444,7 +478,8 @@
       link.addEventListener('click', function () {
         gtag('event', 'reservation_click', {
           store_id: 'conosuke',
-          booking_provider: 'tabelog'
+          booking_provider: 'tabelog',
+          cta_location: link.dataset.ctaLocation
         });
       });
     });

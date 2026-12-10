@@ -154,7 +154,38 @@ h1{font-family:var(--lat);font-weight:400;font-size:clamp(50px,11vw,120px);lette
   .hero-inner>*:nth-child(2){animation-delay:.15s}
   .hero-inner>*:nth-child(3){animation-delay:.35s}
   .hero-inner>*:nth-child(4){animation-delay:.55s}
+  .hero-inner>*:nth-child(5){animation-delay:.7s}
   @keyframes rise{to{opacity:1;transform:none}}
+}
+
+/* ヒーローの予約ボタン */
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:6px}
+.hero-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:210px;padding:13px 24px;font-family:var(--got);font-size:15px;font-weight:500;letter-spacing:.16em;line-height:1.5;transition:all .3s}
+.hero-btn small{font-size:11px;font-weight:300;letter-spacing:.08em;opacity:.85}
+.hero-btn-primary{background:var(--saffron);color:var(--ink);border:1px solid var(--saffron)}
+.hero-btn-primary:hover{background:var(--paper);border-color:var(--paper)}
+.hero-btn-tel{background:rgba(33,29,26,.45);color:var(--paper);border:1px solid rgba(239,233,221,.55)}
+.hero-btn-tel:hover{background:var(--paper);color:var(--ink)}
+
+/* スマホ固定予約バー */
+.sticky-reserve{display:none}
+.sp-only{display:none}
+@media(max-width:760px){
+  .sp-only{display:inline}
+  .hero{padding:88px 20px 32px}
+  .hero-inner{gap:16px;width:100%}
+  .hero-since{font-size:10px;letter-spacing:.16em}
+  .hero-tate{height:180px;line-height:2.3}
+  .hero-sub{letter-spacing:.12em;line-height:1.9}
+  .hero-cta{flex-direction:column;gap:10px;width:100%;max-width:400px}
+  .hero-btn{width:100%;min-width:0;padding:11px 16px}
+  .hero-scroll{display:none}
+  .sticky-reserve{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(33,29,26,.96);border-top:1px solid var(--line-dark);transform:translateY(110%);transition:transform .3s ease}
+  .sticky-reserve.show{transform:none}
+  .sticky-btn{display:flex;align-items:center;justify-content:center;height:48px;font-size:14px;font-weight:500;letter-spacing:.1em}
+  .sticky-tel{flex:0 0 34%;color:var(--paper);border:1px solid rgba(239,233,221,.5)}
+  .sticky-net{flex:1;background:var(--saffron);color:var(--ink)}
+  footer{padding-bottom:calc(44px + 68px + env(safe-area-inset-bottom))}
 }
 
 /* ---------- ストーリー(Since 2011) ---------- */
@@ -271,7 +302,7 @@ footer a:hover{color:var(--saffron)}
     <li><a href="#cuisine">Cuisine</a></li>
     <li><a href="#drinks">Drinks</a></li>
     <li><a href="#info">Info</a></li>
-    <li><a class="nav-reserve" href="#reserve">Reserve</a></li>
+    <li><a class="nav-reserve" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13122562" target="_blank" rel="noopener" data-reservation-link data-cta-location="header">ネットで予約</a></li>
   </ul>
 </nav>
 
@@ -282,7 +313,11 @@ footer a:hover{color:var(--saffron)}
     <p class="hero-since">Bistrot Espagnol — Ebisu, Tokyo — Since 2011</p>
     <h1>BARDEBIS</h1>
     <p class="hero-tate">スペインの熱に、和のしずけさを。</p>
-    <p class="hero-sub">恵比寿の路地で15年。スペインバルから、街のビストロへ。</p>
+    <p class="hero-sub">恵比寿の路地で15年。<br class="sp-only">スペインバルから、街のビストロへ。</p>
+    <div class="hero-cta" id="heroCta">
+      <a class="hero-btn hero-btn-primary" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13122562" target="_blank" rel="noopener" data-reservation-link data-cta-location="hero">ネットで予約<small>空席確認・24時間受付</small></a>
+      <a class="hero-btn hero-btn-tel" href="tel:0362770027" data-cta-location="hero">電話で予約<small>03-6277-0027</small></a>
+    </div>
   </div>
   <div class="hero-scroll">Scroll</div>
 </header>
@@ -464,7 +499,7 @@ footer a:hover{color:var(--saffron)}
         <dt>Closed</dt><dd>日曜日・祝日</dd>
         <dt>Seats</dt><dd>23席<small>カウンター7席 / テーブル16席・全席禁煙</small></dd>
         <dt>Budget</dt><dd>ディナー ¥6,500前後<small>チャージ料 ¥550 / カード・電子マネー・QR決済可</small></dd>
-        <dt>Tel</dt><dd><a href="tel:0362770027" style="color:inherit">03-6277-0027</a></dd>
+        <dt>Tel</dt><dd><a href="tel:0362770027" style="color:inherit" data-cta-location="info">03-6277-0027</a></dd>
       </dl>
       <div class="map">
         <div class="map-frame">
@@ -483,8 +518,8 @@ footer a:hover{color:var(--saffron)}
     <h2>今夜、一杯だけでも。</h2>
     <p>17時オープン(日曜・祝日定休)。ネット予約が確実です。混雑時は2時間制となります。</p>
     <div class="btn-row">
-      <a class="btn solid" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13122562" target="_blank" rel="noopener" data-reservation-link>Webで予約する</a>
-      <a class="btn" href="tel:0362770027">03-6277-0027</a>
+      <a class="btn solid" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13122562" target="_blank" rel="noopener" data-reservation-link data-cta-location="reservation_section">ネットで予約</a>
+      <a class="btn" href="tel:0362770027" data-cta-location="reservation_section">03-6277-0027</a>
     </div>
   </div>
 </section>
@@ -500,12 +535,35 @@ footer a:hover{color:var(--saffron)}
   <p>© 2026 Bardebis</p>
 </footer>
 
+<!-- スマホ固定予約バー -->
+<div class="sticky-reserve" id="stickyReserve" aria-hidden="true">
+  <a class="sticky-btn sticky-tel" href="tel:0362770027" data-cta-location="sticky_bar" tabindex="-1">電話</a>
+  <a class="sticky-btn sticky-net" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13122562" target="_blank" rel="noopener" data-reservation-link data-cta-location="sticky_bar" tabindex="-1">ネットで予約</a>
+</div>
+
+  <script>
+    // スマホ固定予約バー：ヒーローの予約ボタンか予約セクションが見えている間は隠す
+    (function () {
+      const bar = document.getElementById('stickyReserve');
+      const targets = [document.getElementById('heroCta'), document.getElementById('reserve')];
+      const onScreen = new Set();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target));
+        const show = onScreen.size === 0;
+        bar.classList.toggle('show', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        bar.querySelectorAll('a').forEach(a => a.tabIndex = show ? 0 : -1);
+      });
+      targets.forEach(t => t && io.observe(t));
+    })();
+  </script>
   <script>
     document.querySelectorAll('[data-reservation-link]').forEach(function (link) {
       link.addEventListener('click', function () {
         gtag('event', 'reservation_click', {
           store_id: 'bardebis',
-          booking_provider: 'tabelog'
+          booking_provider: 'tabelog',
+          cta_location: link.dataset.ctaLocation
         });
       });
     });
@@ -513,7 +571,7 @@ footer a:hover{color:var(--saffron)}
   <script>
     document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
       link.addEventListener('click', function () {
-        if (typeof gtag === 'function') gtag('event', 'phone_click', { store_id: 'bardebis', link_text: link.textContent.trim().slice(0, 40) });
+        if (typeof gtag === 'function') gtag('event', 'phone_click', { store_id: 'bardebis', cta_location: link.dataset.ctaLocation, link_text: link.textContent.trim().slice(0, 40) });
       });
     });
   </script>

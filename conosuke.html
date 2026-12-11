@@ -150,6 +150,22 @@
     .btn.alt { background:none; color:var(--ink); border:1px solid var(--ink); }
     .btn.alt:hover { background:var(--ink); color:var(--paper); }
 
+    /* 予約ボタン */
+    header .pc-nav { align-items:center; }
+    header .pc-nav a.nav-reserve { background:var(--red); color:#fff; padding:6px 16px; letter-spacing:.12em; }
+    header .pc-nav a.nav-reserve:hover { background:var(--ink); }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    .hero-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:200px; padding:12px 24px; text-decoration:none; font-size:16px; font-weight:600; letter-spacing:.16em; line-height:1.5; transition:background .25s, color .25s; }
+    .hero-btn small { font-size:11px; font-weight:400; letter-spacing:.08em; opacity:.85; }
+    .hero-btn-primary { background:var(--red); color:#fff; border:1px solid var(--red); }
+    .hero-btn-primary:hover { background:var(--ink); border-color:var(--ink); }
+    .hero-btn-tel { background:var(--paper); color:var(--ink); border:1px solid var(--ink); }
+    .hero-btn-tel:hover { background:var(--ink); color:var(--paper); }
+    .hero-copy .romaji { margin-top:28px; }
+    .drawer-cta { display:grid; gap:10px; margin-top:28px; }
+    .drawer-cta .hero-btn { min-width:0; width:100%; }
+    .sticky-reserve { display:none; }
+
     footer { padding:40px 24px; text-align:center; font-size:12px; color:var(--mute); border-top:1px solid var(--rule); }
     footer a { margin:0 10px; }
 
@@ -157,7 +173,19 @@
       header .pc-nav { display:none; }
       .menu-btn { display:flex; }
       .hero { grid-template-columns:1fr; padding:40px 16px 0; text-align:center; gap:32px; min-height:0; }
-      .hero-logo { height:40svh; }
+      .hero-logo { height:26svh; }
+      .hero { gap:24px; }
+      .hero-copy .open { margin-bottom:18px; }
+      .hero-copy h1 { margin-bottom:14px; }
+      .hero-copy p { font-size:14px; }
+      .hero-cta { flex-direction:column; gap:10px; margin-top:22px; }
+      .hero-btn { width:100%; min-width:0; }
+      .sticky-reserve { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:15; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(251,250,247,.97); border-top:1px solid var(--rule); transform:translateY(110%); transition:transform .3s ease; }
+      .sticky-reserve.show { transform:none; }
+      .sticky-btn { display:flex; align-items:center; justify-content:center; height:48px; text-decoration:none; font-size:15px; font-weight:600; letter-spacing:.12em; }
+      .sticky-tel { flex:0 0 34%; color:var(--ink); border:1px solid var(--ink); }
+      .sticky-net { flex:1; background:var(--red); color:#fff; }
+      footer { padding-bottom:calc(40px + 68px + env(safe-area-inset-bottom)); }
       .romaji { letter-spacing:.25em; font-size:11px; }
       .hero-photo { margin:0 -16px; min-height:0; }
       .hero-photo img { position:static; aspect-ratio:4/5; }
@@ -216,14 +244,19 @@
   "sameAs": [
     "https://www.instagram.com/conosuke.ikejiri/",
     "https://tabelog.com/tokyo/A1317/A131705/13328775/"
-  ]
+  ],
+  "acceptsReservations": "True",
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": "https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13328775"
+  }
 }
   </script>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="#top">このすけ<small>CONOSUKE</small></a>
-    <nav class="pc-nav"><a href="#concept">コンセプト</a><a href="#dishes">料理</a><a href="#menu">お品書き</a><a href="#access">アクセス</a><a href="/recruit#new-store">求人</a></nav>
+    <nav class="pc-nav"><a href="#concept">コンセプト</a><a href="#dishes">料理</a><a href="#menu">お品書き</a><a href="#access">アクセス</a><a href="/recruit#new-store">求人</a><a class="nav-reserve" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13328775" target="_blank" rel="noopener" data-reservation-link data-cta-location="header">ネットで予約</a></nav>
     <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </header>
 
@@ -237,6 +270,10 @@
       <a href="#access">アクセス<small>Access</small></a>
       <a href="/recruit#new-store">求人<small>Recruit</small></a>
     </nav>
+    <div class="drawer-cta">
+      <a class="hero-btn hero-btn-primary" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13328775" target="_blank" rel="noopener" data-reservation-link data-cta-location="drawer">ネットで予約</a>
+      <a class="hero-btn hero-btn-tel" href="tel:0368200799" data-cta-location="drawer">電話で予約<small>03-6820-0799</small></a>
+    </div>
     <p class="drawer-foot">せいろと飯と酒 このすけ<br>2026年11月24日 池尻大橋にオープン</p>
   </aside>
 
@@ -247,6 +284,10 @@
         <p class="open">2026年11月24日 池尻大橋にオープン</p>
         <h1><span>せいろと飯と酒</span>このすけ</h1>
         <p>旬の野菜や肉、魚介を、蒸篭で。<br>蒸すことで引き出す素材の甘みと香り、ふっくらとした食感。<br>肩肘張らずに、飯と酒と一緒にどうぞ。</p>
+        <div class="hero-cta" id="heroCta">
+          <a class="hero-btn hero-btn-primary" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13328775" target="_blank" rel="noopener" data-reservation-link data-cta-location="hero">ネットで予約<small>空席確認・24時間受付</small></a>
+          <a class="hero-btn hero-btn-tel" href="tel:0368200799" data-cta-location="hero">電話で予約<small>03-6820-0799</small></a>
+        </div>
         <p class="romaji">CONOSUKE — IKEJIRI-OHASHI</p>
       </div>
       <div class="hero-photo"><img src="/src/conosuke/hero-sukimushi.jpg" alt="丸い蒸篭で蒸した和牛のすき蒸しと卵黄" width="1050" height="1400" fetchpriority="high"></div>
@@ -327,7 +368,7 @@
         <p><strong>2人分の料理合計 4,686円（税込）</strong></p>
         <p class="note">表示価格は税込です。ドリンク・お通しは含みません。<a href="https://tabelog.com/tokyo/A1317/A131705/13328775/dtlmenu/">最新の料理メニューを見る（食べログ）</a></p>
         <div class="actions">
-          <a class="btn" href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link data-cta-location="order_guide">食べログで予約</a>
+          <a class="btn" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13328775" target="_blank" rel="noopener" data-reservation-link data-cta-location="order_guide">ネットで予約</a>
         </div>
       </section>
 
@@ -419,14 +460,14 @@
         <dt>店名</dt><dd>せいろと飯と酒 このすけ</dd>
         <dt>住所</dt><dd>東京都目黒区大橋1-7-12 協立ハイツ B1F<br><a href="https://www.google.com/maps/search/?api=1&amp;query=35.6501306,139.6894823" target="_blank" rel="noopener">Googleマップで開く ↗</a></dd>
         <dt>アクセス</dt><dd>東急田園都市線「池尻大橋駅」徒歩7分</dd>
-        <dt>電話番号</dt><dd><a href="tel:0368200799">03-6820-0799</a></dd>
+        <dt>電話番号</dt><dd><a href="tel:0368200799" data-cta-location="access_details">03-6820-0799</a></dd>
         <dt>オープン</dt><dd>2026年11月24日（火）</dd>
         <dt>営業時間</dt><dd>17:30〜23:00</dd>
         <dt>定休日</dt><dd>日曜日<br>年末年始休業：2026年12月30日（水）〜2027年1月6日（水）</dd>
         <dt>席数</dt><dd>30〜40席</dd>
-        <dt>食べログ</dt><dd><a href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link data-cta-location="access_details">空席・ネット予約 ↗</a></dd>
+        <dt>食べログ</dt><dd><a href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13328775" target="_blank" rel="noopener" data-reservation-link data-cta-location="access_details">空席・ネット予約 ↗</a></dd>
       </dl>
-      <div class="actions"><a class="btn" href="tel:0368200799">電話する</a><a class="btn alt" href="https://tabelog.com/tokyo/A1317/A131705/13328775/" target="_blank" rel="noopener" data-reservation-link data-cta-location="access_buttons">食べログで予約</a></div>
+      <div class="actions"><a class="btn" href="tel:0368200799" data-cta-location="access_buttons">電話する</a><a class="btn alt" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13328775" target="_blank" rel="noopener" data-reservation-link data-cta-location="access_buttons">ネットで予約</a></div>
       </div>
       <figure class="access-sign"><img src="/src/conosuke/sign.jpg" alt="協立ハイツ前に立つ「居酒屋 このすけ」の看板" width="702" height="1400" loading="lazy"><figcaption>協立ハイツの白い看板が目印です</figcaption></figure>
       </div>
@@ -440,6 +481,11 @@
       <a class="btn" href="/recruit#new-store">募集要項を見る</a>
     </section>
   </main>
+
+  <div class="sticky-reserve" id="stickyReserve" aria-hidden="true">
+    <a class="sticky-btn sticky-tel" href="tel:0368200799" data-cta-location="sticky_bar" tabindex="-1">電話</a>
+    <a class="sticky-btn sticky-net" href="https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13328775" target="_blank" rel="noopener" data-reservation-link data-cta-location="sticky_bar" tabindex="-1">ネットで予約</a>
+  </div>
 
   <footer>
     <a href="/">株式会社Basic</a><a href="/yanosuke">弥之助</a><a href="/privacy">プライバシーポリシー</a><a href="https://www.instagram.com/conosuke.ikejiri/" target="_blank" rel="noopener">Instagram</a>
@@ -480,6 +526,22 @@
     })();
   </script>
   <script>
+    // スマホ固定予約バー：ヒーローの予約ボタンかアクセス欄の予約ボタンが見えている間は隠す
+    (function () {
+      var bar = document.getElementById('stickyReserve');
+      var targets = [document.getElementById('heroCta'), document.querySelector('#access .actions')];
+      var onScreen = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target); });
+        var show = onScreen.size === 0;
+        bar.classList.toggle('show', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = show ? 0 : -1; });
+      });
+      targets.forEach(function (t) { if (t) io.observe(t); });
+    })();
+  </script>
+  <script>
     document.querySelectorAll('[data-reservation-link]').forEach(function (link) {
       link.addEventListener('click', function () {
         gtag('event', 'reservation_click', {
@@ -493,7 +555,7 @@
   <script>
     document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
       link.addEventListener('click', function () {
-        if (typeof gtag === 'function') gtag('event', 'phone_click', { store_id: 'conosuke', link_text: link.textContent.trim().slice(0, 40) });
+        if (typeof gtag === 'function') gtag('event', 'phone_click', { store_id: 'conosuke', cta_location: link.dataset.ctaLocation, link_text: link.textContent.trim().slice(0, 40) });
       });
     });
   </script>
